@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "PreToolUse": [
+        {
+          "matcher": "Bash",
+          "hooks": [
+            { "type": "command", "command": "bash \"$HOME/dev/projects/admin/agent-guard/hooks/guard-rm-dirs.sh\"", "timeout": 10, "statusMessage": "rm guard" },
+            { "type": "command", "command": "bash \"$HOME/dev/projects/admin/agent-guard/hooks/guard-secrets.sh\"", "timeout": 10, "statusMessage": "secret guard" }
+          ]
+        },
+        {
+          "matcher": "Read|Grep|Glob|Edit|Write|ApplyPatch",
+          "hooks": [
+            { "type": "command", "command": "bash \"$HOME/dev/projects/admin/agent-guard/hooks/guard-secrets.sh\"", "timeout": 10, "statusMessage": "secret guard" }
+          ]
+        }
+      ]
+    }
+  }
+}
